@@ -1,12 +1,11 @@
-﻿#define _CRT_SECURE_NO_DEPRECATE
+#define _CRT_SECURE_NO_DEPRECATE
 #include <locale.h>
 #include <stdio.h>
 
-float area_triangle(float a, float b);
-void definition_triangle();
-void draw_triangle(char symbol, int a, int b);
+float koor(float a, float b);
+int figura(char symbol, int a, int b);
 
-int main()
+main()
 {
     setlocale(LC_ALL, "RUS");
 
@@ -31,25 +30,26 @@ int main()
             scanf("%d", &b);
 
             if (a > 0 && b > 0)
-                printf("Площадь треугольника = %.2f\n", area_triangle((float)a, (float)b));
+                printf("Площадь треугольника = %.2f\n", koor((float)a, (float)b));
             else
                 printf("Ошибка: катеты должны быть > 0\n");
             break;
 
         case 2:
-            definition_triangle();
+            printf("\nПрямоугольный треугольник — треугольник, у которого один угол равен 90 градусов.\n");
+            printf("Стороны, образующие прямой угол — катеты, противоположная сторона — гипотенуза.\n\n");
             break;
 
         case 3:
-            printf("Введите символ для рисования: ");
+            printf("Введите символ из которого будет строиться фигура: ");
             scanf(" %c", &symbol);
-            printf("Введите катет a (высота): ");
+            printf("Введите высоту: ");
             scanf("%d", &a);
-            printf("Введите катет b (основание): ");
+            printf("Введите ширину: ");
             scanf("%d", &b);
 
             if (a > 0 && b > 0)
-                draw_triangle(symbol, a, b);
+                figura(symbol, a, b);
             else
                 printf("Ошибка: катеты должны быть > 0\n");
             break;
@@ -67,18 +67,12 @@ int main()
     return 0;
 }
 
-float area_triangle(float a, float b)
+float koor(float a, float b)
 {
     return 0.5f * a * b;
 }
 
-void definition_triangle()
-{
-    printf("\nПрямоугольный треугольник — треугольник, у которого один угол равен 90 градусов.\n");
-    printf("Стороны, образующие прямой угол — катеты, противоположная сторона — гипотенуза.\n\n");
-}
-
-void draw_triangle(char symbol, int a, int b)
+int figura(char symbol, int a, int b)
 {
     printf("\nКонтур прямоугольного треугольника:\n");
     for (int i = 0; i < a; i++)
